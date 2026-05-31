@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ronny 腦力庫 — g0v hackathon 2026</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+  <style>
+    :root {
+      --accent: #4fc3f7;
+      --accent2: #81d4fa;
+      --green: #a5d6a7;
+      --yellow: #fff176;
+      --orange: #ffcc80;
+      --red: #ef9a9a;
+      --muted: #90a4ae;
+    }
+
+    .reveal {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Noto Sans TC', 'PingFang TC', sans-serif;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.5em; color: var(--accent); }
+    .reveal h3 { font-size: 1.1em; color: var(--accent2); }
+
+    .reveal .slides section {
+      text-align: left;
+    }
+
+    .reveal .slides section.center-slide {
+      text-align: center;
+    }
+
+    /* Tag chips */
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.55em;
+      font-weight: 600;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+    .tag-blue { background: #1565c0; color: #e3f2fd; }
+    .tag-green { background: #2e7d32; color: #e8f5e9; }
+    .tag-orange { background: #e65100; color: #fff3e0; }
+
+    /* Two-column layout */
+    .col2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5em;
+      align-items: start;
+    }
+    .col3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1em;
+      align-items: start;
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 0.8em 1em;
+    }
+    .card-accent {
+      border-left: 3px solid var(--accent);
+    }
+    .card-green {
+      border-left: 3px solid var(--green);
+    }
+    .card-orange {
+      border-left: 3px solid var(--orange);
+    }
+    .card-yellow {
+      border-left: 3px solid var(--yellow);
+    }
+
+    /* File tree */
+    .filetree {
+      font-family: 'Courier New', monospace;
+      font-size: 0.65em;
+      background: #111;
+      padding: 1em;
+      border-radius: 6px;
+      line-height: 1.8;
+    }
+    .filetree .dir { color: var(--accent); }
+    .filetree .file { color: #ccc; }
+    .filetree .comment { color: #666; }
+
+    /* Timeline */
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1em;
+      margin-bottom: 0.8em;
+    }
+    .timeline-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7em;
+      font-weight: bold;
+    }
+
+    /* Arrow flow */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      flex-wrap: wrap;
+      font-size: 0.75em;
+    }
+    .flow-item {
+      background: rgba(79, 195, 247, 0.15);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.4em 0.8em;
+    }
+    .flow-arrow {
+      color: var(--muted);
+      font-size: 1.2em;
+    }
+
+    /* Big number */
+    .big-num {
+      font-size: 3em;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    /* Highlight box */
+    .highlight-box {
+      background: rgba(79, 195, 247, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.8em 1.2em;
+      margin: 0.5em 0;
+    }
+
+    /* Small text */
+    .small { font-size: 0.65em; color: var(--muted); }
+    .smaller { font-size: 0.55em; color: var(--muted); }
+
+    /* Title slide special */
+    .title-meta {
+      font-size: 0.5em;
+      color: var(--muted);
+      margin-top: 2em;
+    }
+
+    /* Output card */
+    .output-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 1em 1.2em;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .output-card .label {
+      font-size: 0.5em;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 0.4em;
+    }
+    .output-card .title-text {
+      font-size: 0.8em;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 0.3em;
+    }
+    .output-card .desc {
+      font-size: 0.6em;
+      color: #aaa;
+    }
+    .output-card .arrow {
+      font-size: 1.5em;
+      color: var(--green);
+      margin: 0.3em 0;
+    }
+
+    /* Progress dots override */
+    .reveal .progress { background: rgba(255,255,255,0.1); }
+    .reveal .progress span { background: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ========== SLIDE 1: TITLE ========== -->
+<section class="center-slide" data-timing="30">
+  <div style="margin-bottom: 0.3em">
+    <span style="font-size:3em">🧠</span>
+  </div>
+  <h1 style="font-size:2.2em; margin-bottom: 0.2em">Ronny 腦力庫</h1>
+  <p style="font-size:0.85em; color: var(--accent2); margin-bottom: 0.1em">
+    用 AI 累積知識、孵化行動
+  </p>
+  <p style="font-size:0.65em; color: var(--muted); margin-top: 1.5em">
+    王向榮 Ronny Wang &nbsp;|&nbsp; g0v hackathon &nbsp;|&nbsp; 2026-05-31
+  </p>
+</section>
+
+<!-- ========== SLIDE 2: HOOK ========== -->
+<section data-timing="45">
+  <h2>剛才發生了一件事</h2>
+
+  <div class="highlight-box" style="margin: 0.8em 0 1.2em">
+    <p style="font-size:0.85em; margin:0">
+      <strong>前一個講者</strong>：vTaiwan 決定實作 <strong>civic-talk</strong> 🎉
+    </p>
+  </div>
+
+  <div class="card card-accent" style="margin-bottom: 0.8em">
+    <p style="font-size:0.75em; margin:0; color:#ccc">
+      那個提案，是從我的腦力庫裡長出來的——
+      <br>一段放在 <code style="color:var(--accent)">topics/civictalk/</code> 的對話記錄和洞察，
+      <br>在幾個月內演變成今天你們看到的提案。
+    </p>
+  </div>
+
+  <p style="font-size:0.75em; color: var(--muted); margin-top: 1em">
+    接下來 8 分鐘，我想分享這個系統是怎麼運作的。
+  </p>
+</section>
+
+<!-- ========== SLIDE 3: PROBLEM ========== -->
+<section data-timing="60">
+  <h2>我的困境</h2>
+
+  <div class="col2" style="margin-top:0.8em">
+    <div>
+      <div class="card" style="margin-bottom:0.7em">
+        <p style="font-size:0.65em; margin:0; color:var(--muted)">同時在推動的議題</p>
+        <p style="font-size:0.75em; margin:0.3em 0 0">
+          開放資料倡議、公民科技、媒體素養、立院改革、動物保護⋯⋯
+        </p>
+      </div>
+      <div class="card" style="margin-bottom:0.7em">
+        <p style="font-size:0.65em; margin:0; color:var(--muted)">每次開新對話</p>
+        <p style="font-size:0.75em; margin:0.3em 0 0">
+          都要重新解釋背景<br>
+          之前的洞察全部歸零
+        </p>
+      </div>
+    </div>
+    <div>
+      <div class="card card-orange">
+        <p style="font-size:0.65em; margin:0; color:var(--muted)">核心問題</p>
+        <p style="font-size:0.8em; margin:0.3em 0 0; line-height:1.5">
+          AI 很聰明，<br>
+          但每次都是<strong style="color:var(--orange)">失憶的聰明</strong>
+        </p>
+      </div>
+      <div class="card" style="margin-top:0.7em">
+        <p style="font-size:0.65em; margin:0; color:var(--muted)">我想要的</p>
+        <p style="font-size:0.75em; margin:0.3em 0 0">
+          知識可以累積<br>
+          洞察可以傳承<br>
+          行動可以被追蹤
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 4: WHAT IS IT ========== -->
+<section data-timing="45">
+  <h2>腦力庫是什麼</h2>
+
+  <div class="flow" style="margin: 1em 0 1.2em">
+    <div class="flow-item">結構化資料夾</div>
+    <span class="flow-arrow">+</span>
+    <div class="flow-item">AI 助理</div>
+    <span class="flow-arrow">+</span>
+    <div class="flow-item">治理規範</div>
+    <span class="flow-arrow">=</span>
+    <div class="flow-item" style="background:rgba(165,214,167,0.15); border-color:var(--green); color:var(--green)">
+      會記憶的思考夥伴
+    </div>
+  </div>
+
+  <div class="filetree">
+    <span class="dir">topics/</span><br>
+    &nbsp;&nbsp;<span class="dir">open-data-advocacy/</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">insights.md</span> &nbsp;<span class="comment"># 蒸餾後的洞察，恢復 context 用</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">conversations/</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">2026-05.md</span> &nbsp;<span class="comment"># 對話逐字原文</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">references/</span> &nbsp;&nbsp;<span class="comment"># 參考資料與來源</span><br>
+    &nbsp;&nbsp;<span class="dir">civictalk/</span><br>
+    &nbsp;&nbsp;<span class="dir">media-literacy/</span><br>
+    <span class="file">憲法.md</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># 全域規範</span>
+  </div>
+</section>
+
+<!-- ========== SLIDE 5: EVOLUTION ========== -->
+<section data-timing="90">
+  <h2>怎麼從一個 prompt 長出來的</h2>
+
+  <div style="margin-top: 0.8em">
+    <div class="timeline-item">
+      <div class="timeline-dot">1</div>
+      <div>
+        <p style="margin:0; font-size:0.8em; font-weight:bold">一個 PROMPT.md</p>
+        <p style="margin:0; font-size:0.6em; color:var(--muted)">「你是我的思考夥伴，幫我整理這個議題⋯⋯」</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">2</div>
+      <div>
+        <p style="margin:0; font-size:0.8em; font-weight:bold">議題越來越多，規則越來越長</p>
+        <p style="margin:0; font-size:0.6em; color:var(--muted)">拆成每個議題一份 PROMPT → 但共同規則沒有地方放</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">3</div>
+      <div>
+        <p style="margin:0; font-size:0.8em; font-weight:bold">三層治理架構</p>
+        <div style="display:flex; gap:0.5em; margin-top:0.3em; flex-wrap:wrap">
+          <span class="tag tag-blue">憲法</span><span style="font-size:0.6em; color:#aaa">全域規範，最高位階</span>
+        </div>
+        <div style="display:flex; gap:0.5em; margin-top:0.2em; flex-wrap:wrap">
+          <span class="tag tag-green">法律</span><span style="font-size:0.6em; color:#aaa">分類規範（專案類 / 議題思辨類）</span>
+        </div>
+        <div style="display:flex; gap:0.5em; margin-top:0.2em; flex-wrap:wrap">
+          <span class="tag tag-orange">施行細則</span><span style="font-size:0.6em; color:#aaa">單一議題的專屬規定</span>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--green)">4</div>
+      <div>
+        <p style="margin:0; font-size:0.8em; font-weight:bold; color:var(--green)">今天甚至有修憲程序</p>
+        <p style="margin:0; font-size:0.6em; color:var(--muted)">「Claude 不得自行修憲，修正均須用戶確認」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 6: THREE FILES ========== -->
+<section data-timing="75">
+  <h2>三種檔案，各司其職</h2>
+
+  <div class="col3" style="margin-top: 0.8em">
+    <div class="card card-accent">
+      <p style="font-size:0.55em; color:var(--muted); margin:0">每月一檔</p>
+      <p style="font-size:0.9em; font-weight:bold; margin:0.2em 0; color:var(--accent)">conversations/</p>
+      <p style="font-size:0.62em; margin:0; color:#ccc; line-height:1.5">
+        對話逐字原文<br>
+        從 session JSONL 直接抓取<br>
+        不經 AI 摘要<br>
+        <span style="color:var(--muted)">追溯細節時查閱</span>
+      </p>
+    </div>
+    <div class="card card-green">
+      <p style="font-size:0.55em; color:var(--muted); margin:0">資料來源</p>
+      <p style="font-size:0.9em; font-weight:bold; margin:0.2em 0; color:var(--green)">references/</p>
+      <p style="font-size:0.62em; margin:0; color:#ccc; line-height:1.5">
+        公文、文章、研究<br>
+        外部資料存檔<br>
+        保留原始連結與來源<br>
+        <span style="color:var(--muted)">倡議引用時取用</span>
+      </p>
+    </div>
+    <div class="card card-yellow">
+      <p style="font-size:0.55em; color:var(--muted); margin:0">核心文件</p>
+      <p style="font-size:0.9em; font-weight:bold; margin:0.2em 0; color:var(--yellow)">insights.md</p>
+      <p style="font-size:0.62em; margin:0; color:#ccc; line-height:1.5">
+        蒸餾後的關鍵洞察<br>
+        每條標註日期<br>
+        <strong style="color:var(--yellow)">恢復 context 的主要依據</strong><br>
+        <span style="color:var(--muted)">每次對話後更新</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:1em">
+    <p style="font-size:0.65em; margin:0">
+      💡 <strong>核心精神</strong>：conversations 保留原貌（不怕偏掉），insights 提煉精華（快速恢復狀態）
+    </p>
+  </div>
+</section>
+
+<!-- ========== SLIDE 7: EXAMPLE LOOP ========== -->
+<section data-timing="90">
+  <h2>一個完整循環</h2>
+  <p style="font-size:0.6em; color:var(--muted); margin-top:-0.3em">今天剛發生的例子：「政府資料有沒有5欄位規定？」</p>
+
+  <div style="margin-top:0.6em">
+    <div class="flow" style="flex-direction:column; align-items:flex-start; gap:0.4em">
+      <div style="display:flex; align-items:center; gap:0.8em; width:100%">
+        <div class="flow-item" style="min-width:80px; text-align:center; font-size:0.65em">問題進來</div>
+        <div style="font-size:0.65em; color:#ccc">有人問：現行規範有沒有「乾淨資料要有5個以上欄位」？機關為此硬拆日期欄位</div>
+      </div>
+      <div style="color:var(--muted); margin-left:36px">↓</div>
+      <div style="display:flex; align-items:center; gap:0.8em; width:100%">
+        <div class="flow-item" style="min-width:80px; text-align:center; font-size:0.65em">研究</div>
+        <div style="font-size:0.65em; color:#ccc">AI-Ready Data 框架（35頁）、金/白金標章規範、國發會內部修正通知</div>
+      </div>
+      <div style="color:var(--muted); margin-left:36px">↓</div>
+      <div style="display:flex; align-items:center; gap:0.8em; width:100%">
+        <div class="flow-item" style="min-width:80px; text-align:center; font-size:0.65em; background:rgba(165,214,167,0.15); border-color:var(--green)">洞察</div>
+        <div style="font-size:0.65em; color:#ccc">那個「5欄位」根本不是通用規定——是反作弊規則在傳播中被誤讀，<br>真正的最低門檻是3欄</div>
+      </div>
+      <div style="color:var(--muted); margin-left:36px">↓</div>
+      <div style="display:flex; align-items:center; gap:0.8em; width:100%">
+        <div class="flow-item" style="min-width:80px; text-align:center; font-size:0.65em">記錄</div>
+        <div style="font-size:0.65em; color:#ccc">寫入 insights.md（標記日期）+ conversations（逐字原文）</div>
+      </div>
+      <div style="color:var(--muted); margin-left:36px">↓</div>
+      <div style="display:flex; align-items:center; gap:0.8em; width:100%">
+        <div class="flow-item" style="min-width:80px; text-align:center; font-size:0.65em; background:rgba(255,241,118,0.1); border-color:var(--yellow)">永久可用</div>
+        <div style="font-size:0.65em; color:#ccc">下次有人問，30秒拿出有來源的完整答案</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 8: OUTPUTS ========== -->
+<section data-timing="90">
+  <h2>從腦力庫長出來的東西</h2>
+
+  <div class="col2" style="margin-top:0.8em; gap:1em">
+    <div class="output-card">
+      <div class="label">議題倡議 → 行動產出</div>
+      <div class="title-text">🐾 動物用藥法規議題</div>
+      <div class="desc" style="margin-bottom:0.5em">
+        整理法規現況、問題分析、政策建議
+      </div>
+      <div class="arrow">↓</div>
+      <div class="desc" style="color:var(--green)">
+        一頁式政策懶人包網站
+      </div>
+      <a href="https://ronnywang.github.io/policy-animal-medical/"
+         style="font-size:0.5em; color:var(--accent); display:block; margin-top:0.3em; word-break:break-all">
+        ronnywang.github.io/policy-animal-medical
+      </a>
+    </div>
+
+    <div class="output-card">
+      <div class="label">想法萌芽 → 今天發生</div>
+      <div class="title-text">💬 CivicTalk 公民討論平台</div>
+      <div class="desc" style="margin-bottom:0.5em">
+        在腦力庫裡整理提案架構、討論框架、倡議策略
+      </div>
+      <div class="arrow">↓</div>
+      <div class="desc" style="color:var(--green)">
+        vTaiwan <strong>今天</strong>在這裡決定實作 🎉
+      </div>
+      <div style="font-size:0.5em; color:var(--muted); margin-top:0.3em">（前一個講者剛剛宣布）</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0.8em">
+    <p style="font-size:0.62em; margin:0; color:#ccc">
+      其他：開放資料倡議公文 → 數發部主動回信討論；媒體素養分析 → 公開文章；多份政府政策建言⋯⋯
+    </p>
+  </div>
+</section>
+
+<!-- ========== SLIDE 9: HOW TO COPY ========== -->
+<section data-timing="75">
+  <h2>你怎麼複製這個系統</h2>
+
+  <div class="col2" style="margin-top:0.7em">
+    <div>
+      <h3>最小可行版（今晚就能開始）</h3>
+      <div class="filetree" style="font-size:0.6em">
+        <span class="dir">my-brainstorming/</span><br>
+        &nbsp;&nbsp;<span class="file">PROMPT.md</span> &nbsp;<span class="comment"># 你的規則</span><br>
+        &nbsp;&nbsp;<span class="dir">topics/</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">my-first-topic/</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="file">insights.md</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">conversations/</span>
+      </div>
+      <p style="font-size:0.6em; color:var(--muted); margin-top:0.5em">
+        在 Claude Code 或任何 AI IDE 裡，<br>把 PROMPT.md 設為系統 context
+      </p>
+    </div>
+
+    <div>
+      <h3>三個精神原則</h3>
+      <div class="card card-accent" style="margin-bottom:0.5em">
+        <p style="font-size:0.65em; margin:0">
+          <strong>conversations</strong> 逐字保存<br>
+          <span style="color:var(--muted)">不讓 AI 摘要，避免語意偏移</span>
+        </p>
+      </div>
+      <div class="card card-green" style="margin-bottom:0.5em">
+        <p style="font-size:0.65em; margin:0">
+          <strong>references</strong> 留來源<br>
+          <span style="color:var(--muted)">公文、研究、外部資料原文存檔</span>
+        </p>
+      </div>
+      <div class="card card-yellow">
+        <p style="font-size:0.65em; margin:0">
+          <strong>insights</strong> 蒸餾精華<br>
+          <span style="color:var(--muted)">每次對話後更新，是 context 的入口</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:0.8em">
+    <p style="font-size:0.62em; margin:0">
+      📦 即將開源：<code>brainstorming-template</code> repo，含憲法模板 + 範例議題
+    </p>
+  </div>
+</section>
+
+<!-- ========== SLIDE 10: END ========== -->
+<section class="center-slide" data-timing="30">
+  <div style="margin-bottom:0.5em; font-size:2em">🧠</div>
+  <h2 style="font-size:1.4em; color:#fff">腦力庫的核心想法</h2>
+
+  <div class="highlight-box" style="text-align:left; margin: 1em auto; max-width:85%">
+    <p style="font-size:0.8em; margin:0; line-height:1.7">
+      不是用 AI 取代思考，<br>
+      而是用 AI <strong style="color:var(--accent)">累積思考的厚度</strong>——<br>
+      讓每一次對話都能站在前一次的肩膀上。
+    </p>
+  </div>
+
+  <div style="margin-top:1.5em; font-size:0.55em; color:var(--muted)">
+    王向榮 Ronny Wang
+    &nbsp;·&nbsp;
+    <a href="https://ronnywang.github.io/policy-animal-medical/" style="color:var(--accent)">動物用藥網站</a>
+    &nbsp;·&nbsp;
+    brainstorming-template（即將）
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    progress: true,
+    controls: true,
+    slideNumber: 'c/t',
+    totalTime: 480,     // 8 minutes
+    defaultTiming: 60,
+    transition: 'slide',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    plugins: []
+  });
+</script>
+</body>
+</html>
