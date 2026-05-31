@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>啦啦隊、制服與文化爭論——一個值得深思的社會議題</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --border: #e8e4df;
+      --text: #1a1a1a;
+      --muted: #6b6560;
+      --accent: #2d6a8f;
+      --accent-light: #eef4f8;
+      --tag-blue: #dbeafe;
+      --tag-blue-text: #1e3a5f;
+      --tag-purple: #ede9fe;
+      --tag-purple-text: #4c1d95;
+      --tag-orange: #fef3c7;
+      --tag-orange-text: #78350f;
+      --tag-red: #fee2e2;
+      --tag-red-text: #7f1d1d;
+      --tag-green: #dcfce7;
+      --tag-green-text: #14532d;
+      --warn: #fffbeb;
+      --warn-border: #fcd34d;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    a { color: var(--accent); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: none; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d6a8f 60%, #4a8fad 100%);
+      color: white;
+      padding: 72px 0 64px;
+    }
+    .hero .container { display: flex; flex-direction: column; gap: 16px; }
+    .hero-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; opacity: 0.7;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 900; line-height: 1.3; }
+    .hero p { font-size: 1rem; opacity: 0.85; max-width: 560px; }
+    .hero-meta { font-size: 13px; opacity: 0.6; margin-top: 8px; }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; line-height: 1.3; }
+    h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+
+    /* ── TAGS ── */
+    .tag {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: 12px; font-weight: 600; margin: 2px;
+    }
+    .tag-blue { background: var(--tag-blue); color: var(--tag-blue-text); }
+    .tag-purple { background: var(--tag-purple); color: var(--tag-purple-text); }
+    .tag-orange { background: var(--tag-orange); color: var(--tag-orange-text); }
+    .tag-red { background: var(--tag-red); color: var(--tag-red-text); }
+    .tag-green { background: var(--tag-green); color: var(--tag-green-text); }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .card + .card { margin-top: 16px; }
+    .card-grid { display: grid; gap: 16px; }
+    @media (min-width: 600px) { .card-grid.col2 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 600px) { .card-grid.col3 { grid-template-columns: 1fr 1fr 1fr; } }
+
+    /* ── ANGLE CARDS ── */
+    .angle-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .angle-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .angle-header .num {
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; opacity: 0.5; margin-bottom: 4px;
+    }
+    .angle-header h3 { font-size: 1.1rem; margin: 0; }
+    .angle-body { padding: 20px 24px; }
+    .angle-body p { font-size: 0.92rem; color: var(--muted); margin-bottom: 12px; }
+    .angle-body p:last-child { margin-bottom: 0; }
+    .angle-card.blue .angle-header { background: var(--accent-light); }
+    .angle-card.purple .angle-header { background: var(--tag-purple); }
+    .angle-card.orange .angle-header { background: var(--tag-orange); }
+
+    /* ── ARGUMENT ITEM ── */
+    .arg-item {
+      border-left: 3px solid var(--border);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+    }
+    .arg-item p { font-size: 0.92rem; margin: 0; }
+    .arg-item .arg-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+    }
+    .arg-item.support { border-left-color: #22c55e; }
+    .arg-item.oppose  { border-left-color: #ef4444; }
+    .arg-item.nuance  { border-left-color: #f59e0b; }
+
+    /* ── MYTH/FACT ── */
+    .myth-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; margin-bottom: 12px;
+    }
+    .myth-row {
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 12px; padding: 14px 16px; align-items: start;
+    }
+    .myth-row + .myth-row { border-top: 1px solid var(--border); background: #f9fef9; }
+    .myth-icon { font-size: 1rem; padding-top: 2px; }
+    .myth-row p { font-size: 0.9rem; margin: 0; }
+    .myth-row strong { display: block; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 2px; }
+
+    /* ── CONFLICT TABLE ── */
+    .conflict-item {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      gap: 12px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px; margin-bottom: 10px;
+    }
+    .conflict-side { font-size: 0.88rem; }
+    .conflict-side.left { text-align: right; }
+    .conflict-vs {
+      font-size: 11px; font-weight: 800; color: var(--muted);
+      letter-spacing: 1px; text-align: center;
+      background: var(--bg); border-radius: 6px;
+      padding: 4px 8px; white-space: nowrap;
+    }
+
+    /* ── HARD Q ── */
+    .hard-q {
+      background: var(--warn); border: 1px solid var(--warn-border);
+      border-radius: 10px; padding: 16px 18px; margin-bottom: 10px;
+    }
+    .hard-q p { font-size: 0.9rem; margin: 0; }
+    .hard-q .q-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      color: #92400e; margin-bottom: 4px;
+    }
+
+    /* ── PROMPT BOX ── */
+    .prompt-section { background: #1e2d3d; color: #e2eaf2; }
+    .prompt-section .section-label { color: #7dbcd6; }
+    .prompt-section h2 { color: white; }
+    .prompt-section .desc { color: #9bb3c7; font-size: 0.92rem; margin-bottom: 20px; }
+    .prompt-box {
+      background: #111d29; border: 1px solid #2d4a63;
+      border-radius: 10px; padding: 20px;
+      font-family: 'Courier New', monospace; font-size: 0.82rem;
+      line-height: 1.8; color: #c5dae8; white-space: pre-wrap;
+      word-break: break-word; max-height: 460px; overflow-y: auto;
+    }
+    .copy-btn {
+      margin-top: 14px; background: var(--accent); color: white;
+      border: none; border-radius: 8px; padding: 10px 22px;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn.copied { background: #22c55e; }
+
+    /* ── NOTICE ── */
+    .notice {
+      background: var(--accent-light); border: 1px solid #b8d4e8;
+      border-radius: 10px; padding: 14px 18px;
+      font-size: 0.88rem; color: #1e3a5f; margin-bottom: 24px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 32px 0;
+      font-size: 0.82rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-label">社會議題討論</div>
+    <h1>啦啦隊、制服與文化爭論<br>一個值得深思的多面向議題</h1>
+    <p>當一位韓國啦啦隊員穿上台灣知名女校的制服熱舞，引發了超過「喜歡或不喜歡」的複雜討論。這個頁面試圖梳理不同面向的論點，讓你帶著更完整的圖像去思考。</p>
+    <div class="hero-meta">2026 年 · 無立場呈現 · 多元觀點並陳</div>
+  </div>
+</div>
+
+<!-- ══ BACKGROUND ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">事件背景</div>
+    <h2>發生了什麼事？</h2>
+    <div class="notice">
+      本頁不評價當事人，也不試圖給出「正確答案」。事件的每個面向都有合理的不同觀點。
+    </div>
+    <p style="margin-bottom: 16px;">韓國啦啦隊員李多慧在台灣職棒賽事中，穿著仿北一女中制服樣式的服裝進行熱舞表演。部分北一女校友在社群媒體上表達了「我的文化不是你的表演」的不滿，隨後媒體以「挨轟」「引發熱議」等標題報導，引爆更廣泛的社會討論。</p>
+    <div class="card-grid col3" style="margin-top:20px;">
+      <div class="card" style="text-align:center">
+        <div style="font-size:1.6rem;margin-bottom:8px;">🎓</div>
+        <div style="font-size:0.85rem;color:var(--muted);">當事人</div>
+        <div style="font-weight:700;">韓國啦啦隊員<br>李多慧</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:1.6rem;margin-bottom:8px;">🏫</div>
+        <div style="font-size:0.85rem;color:var(--muted);">涉及符號</div>
+        <div style="font-weight:700;">北一女中<br>綠色制服</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:1.6rem;margin-bottom:8px;">🗣️</div>
+        <div style="font-size:0.85rem;color:var(--muted);">引發討論</div>
+        <div style="font-weight:700;">社群媒體<br>→ 媒體報導</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY IT MATTERS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">為什麼值得討論</div>
+    <h2>這不只是一個個案</h2>
+    <p style="margin-bottom:20px; color:var(--muted);">這個事件之所以值得認真討論，是因為它牽涉到幾個現代社會反覆出現的結構性問題：</p>
+    <div class="card-grid col2">
+      <div class="card">
+        <div style="font-size:1.3rem;margin-bottom:8px;">🎭</div>
+        <h3>文化符號如何被使用</h3>
+        <p style="font-size:0.88rem;color:var(--muted);">學校制服不只是一件衣服，它承載著特定群體的認同。當它被挪作他用，邊界在哪裡？</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.3rem;margin-bottom:8px;">👁️</div>
+        <h3>娛樂產業與性別結構</h3>
+        <p style="font-size:0.88rem;color:var(--muted);">啦啦隊文化的商業邏輯是什麼？行業結構和個人選擇的界線如何區分？</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.3rem;margin-bottom:8px;">🔞</div>
+        <h3>未成年的符號與保護</h3>
+        <p style="font-size:0.88rem;color:var(--muted);">北一女是未成年女校。將這個符號用於娛樂表演，是否涉及對未成年的特定想像？</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.3rem;margin-bottom:8px;">📱</div>
+        <h3>媒體如何放大少數聲音</h3>
+        <p style="font-size:0.88rem;color:var(--muted);">「挨轟」的新聞框架，讓幾則發言被放大成「群體立場」，影響了討論的品質。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ THREE ANGLES ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">三個主要面向</div>
+    <h2>從哪裡切入這個議題</h2>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+
+      <div class="angle-card blue">
+        <div class="angle-header">
+          <div class="num">面向一</div>
+          <h3>文化挪用（Cultural Appropriation）</h3>
+          <div style="margin-top:8px;">
+            <span class="tag tag-blue">文化符號</span>
+            <span class="tag tag-blue">認同歸屬</span>
+            <span class="tag tag-blue">使用權</span>
+          </div>
+        </div>
+        <div class="angle-body">
+          <p><strong>核心問題：</strong>北一女制服是特定學校群體的文化符號，非該群體的人使用這個符號，是否構成文化挪用？</p>
+          <p><strong>文化挪用成立的傳統條件：</strong>①強勢文化挪用弱勢文化 ②剝奪了原文化的詮釋權 ③使用者獲益而原文化群體未受到尊重。</p>
+          <p><strong>讓這個框架複雜的地方：</strong>北一女是台灣的菁英名校，並非社會中的弱勢或邊緣群體。「文化挪用」框架通常適用於強勢文化壓迫弱勢文化的情境。此外，北一女熱舞社自己也會以改裝方式（如露肚臍）穿自己的制服表演——「內部人」與「外部人」的邊界如何定義？</p>
+        </div>
+      </div>
+
+      <div class="angle-card purple">
+        <div class="angle-header">
+          <div class="num">面向二</div>
+          <h3>男性凝視（Male Gaze）</h3>
+          <div style="margin-top:8px;">
+            <span class="tag tag-purple">性別結構</span>
+            <span class="tag tag-purple">行業本質</span>
+            <span class="tag tag-purple">身體自主</span>
+          </div>
+        </div>
+        <div class="angle-body">
+          <p><strong>核心問題：</strong>啦啦隊這個行業，本質上是否包含「以特定方式呈現女性身體以取悅男性觀看者」的結構性成分？</p>
+          <p><strong>男性凝視的定義：</strong>不是「感覺到男性在看你」的主觀感受，而是一種把女性的形象框定在「能被男性欣賞與評價」的客觀標準下的結構性力量。<em>不能以當事人有沒有「被剝削的感覺」來判斷是否存在——因為它本質上是結構性的傷害，傷害可能發生在其他女性身上，而不是當事人本身。</em></p>
+          <p><strong>讓這個框架複雜的地方：</strong>啦啦隊成員可能genuinely享受這份工作，對自己的選擇感到滿意。批評行業結構，和否定個人選擇是兩件不同的事——但這條線在討論中很難守住。批評的對象，應是啦啦隊公司的決策結構，而非執行工作的個人。</p>
+        </div>
+      </div>
+
+      <div class="angle-card orange">
+        <div class="angle-header">
+          <div class="num">面向三</div>
+          <h3>未成年性化（Sexualization of Minors）</h3>
+          <div style="margin-top:8px;">
+            <span class="tag tag-orange">未成年保護</span>
+            <span class="tag tag-orange">文化土壤</span>
+            <span class="tag tag-orange">結構性風險</span>
+          </div>
+        </div>
+        <div class="angle-body">
+          <p><strong>核心問題：</strong>北一女的學生是未成年少女。將這所學校的制服作為娛樂表演符號，是否強化了「把未成年女性性化」的文化脈絡？</p>
+          <p><strong>為什麼未成年是關鍵維度：</strong>當「性感」或「可欲」的形象與未成年少女的符號連結在一起，會在文化上強化未成年的「被觀看性」。即使沒有直接的性影像，文化符號的持續使用也會形成有利於傷害的土壤。</p>
+          <p><strong>讓這個框架複雜的地方：</strong>北一女熱舞社的學生（未成年）自己也會以性感方式穿自己的制服表演。這是未成年行使身體自主，還是同樣有問題的現象？對一致性的要求，是否會走向「管太寬」或限制青少年主體性？</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ ARGUMENTS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">各方論點</div>
+    <h2>不同聲音說什麼</h2>
+    <p style="color:var(--muted);margin-bottom:24px;font-size:0.9rem;">以下論點來自社群媒體、公開討論，以概念呈現，不代表本頁立場。</p>
+
+    <h3 style="margin-bottom:12px; font-size:0.95rem; color:var(--muted);">認為這件事有問題的論點</h3>
+    <div class="arg-item support">
+      <div class="arg-label">文化符號</div>
+      <p>「我的文化不是你的表演」——北一女制服代表的是學生靠自己的能力考進學校，這個符號不應該被拿來作為娛樂道具。</p>
+    </div>
+    <div class="arg-item support">
+      <div class="arg-label">行業結構</div>
+      <p>如果啦啦隊純粹是為球隊加油，為什麼一定要穿短裙露身材？這個「必要性」說明了行業結構本質上包含取悅男性觀看者的成分。</p>
+    </div>
+    <div class="arg-item support">
+      <div class="arg-label">未成年維度</div>
+      <p>把未成年女校的制服用於性感表演，強化了「未成年女性是被觀賞對象」的文化想像，這種文化土壤是造成更嚴重傷害的溫床。</p>
+    </div>
+
+    <h3 style="margin-bottom:12px; margin-top:20px; font-size:0.95rem; color:var(--muted);">認為批評不恰當的論點</h3>
+    <div class="arg-item oppose">
+      <div class="arg-label">個人選擇</div>
+      <p>李多慧是成年的職業工作者，她的工作選擇和穿著自主應該被尊重，批評本身可能才是在物化她。</p>
+    </div>
+    <div class="arg-item oppose">
+      <div class="arg-label">行業尊重</div>
+      <p>批評啦啦隊行業等於歧視從事這份工作的人，這個行業有其專業性和合法性。</p>
+    </div>
+    <div class="arg-item oppose">
+      <div class="arg-label">框架不符</div>
+      <p>文化挪用針對的是弱勢文化被強勢文化剽削的情境，北一女是台灣的菁英學校，這個框架並不適用。</p>
+    </div>
+
+    <h3 style="margin-bottom:12px; margin-top:20px; font-size:0.95rem; color:var(--muted);">更複雜的觀察</h3>
+    <div class="arg-item nuance">
+      <div class="arg-label">批評對象釐清</div>
+      <p>批評的對象應該是做出「穿北一女制服」這個決策的啦啦隊公司，而非執行工作的李多慧個人——這個區分在討論中常常被混淆。</p>
+    </div>
+    <div class="arg-item nuance">
+      <div class="arg-label">文化流動性</div>
+      <p>現在北一女學生自己也不一定把衣服紮進去，文化規範本身已在流動——當內部群體對自身文化規範已鬆動，外部的邊界要如何設定？</p>
+    </div>
+    <div class="arg-item nuance">
+      <div class="arg-label">媒體框架問題</div>
+      <p>「挨轟」的報導框架，把幾則社群貼文放大成「北一女校友的集體立場」，讓議題還沒開始討論就已被情緒化，這本身也是問題。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MISCONCEPTIONS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">常見誤解</div>
+    <h2>幾個容易混淆的地方</h2>
+    <div>
+
+      <div class="myth-item">
+        <div class="myth-row">
+          <div class="myth-icon">❌</div>
+          <div><strong style="color:#dc2626;">常見誤解</strong><p>批評這件事，就是在攻擊李多慧這個人。</p></div>
+        </div>
+        <div class="myth-row">
+          <div class="myth-icon">✅</div>
+          <div><strong style="color:#16a34a;">較精確的理解</strong><p>多數批評指向的是「啦啦隊公司做出這個決策」以及「行業結構的問題」，而不是李多慧這個人。這兩件事可以分開。</p></div>
+        </div>
+      </div>
+
+      <div class="myth-item">
+        <div class="myth-row">
+          <div class="myth-icon">❌</div>
+          <div><strong style="color:#dc2626;">常見誤解</strong><p>指出行業存在問題，就是歧視啦啦隊這個行業或從業者。</p></div>
+        </div>
+        <div class="myth-row">
+          <div class="myth-icon">✅</div>
+          <div><strong style="color:#16a34a;">較精確的理解</strong><p>批評行業的結構性問題，和否定從事這個行業的人是兩件事。我們可以同時支持個人選擇，又對塑造選擇的結構提出批評。</p></div>
+        </div>
+      </div>
+
+      <div class="myth-item">
+        <div class="myth-row">
+          <div class="myth-icon">❌</div>
+          <div><strong style="color:#dc2626;">常見誤解</strong><p>李多慧本人沒有覺得被剝削，所以男性凝視的批評不成立。</p></div>
+        </div>
+        <div class="myth-row">
+          <div class="myth-icon">✅</div>
+          <div><strong style="color:#16a34a;">較精確的理解</strong><p>男性凝視是結構性概念，不以當事人的主觀感受作為判斷依據。它描述的是一種把女性形象框定在「能被男性評價」的客觀結構——傷害可能不在當事人身上，而是對整體文化環境的影響。</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ VALUE CONFLICTS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">價值觀衝突</div>
+    <h2>真正困難的地方</h2>
+    <p style="color:var(--muted);margin-bottom:20px;font-size:0.9rem;">這個議題難就難在，衝突的雙方都有正當性。沒有一方只是「錯的」。</p>
+
+    <div class="conflict-item">
+      <div class="conflict-side left"><strong>身體自主權</strong><br><span style="font-size:0.85rem;color:var(--muted);">個人對自己的身體有最終決定權，不應被外部評判</span></div>
+      <div class="conflict-vs">VS</div>
+      <div class="conflict-side"><strong>結構性批評</strong><br><span style="font-size:0.85rem;color:var(--muted);">即使個人感到自願，行業結構仍可能包含對所有女性有害的成分</span></div>
+    </div>
+
+    <div class="conflict-item">
+      <div class="conflict-side left"><strong>文化流動性</strong><br><span style="font-size:0.85rem;color:var(--muted);">文化本來就在演變，過度保護文化符號反而不自然</span></div>
+      <div class="conflict-vs">VS</div>
+      <div class="conflict-side"><strong>文化尊重</strong><br><span style="font-size:0.85rem;color:var(--muted);">使用特定群體的文化符號，應考慮對該群體的意義和感受</span></div>
+    </div>
+
+    <div class="conflict-item">
+      <div class="conflict-side left"><strong>未成年保護</strong><br><span style="font-size:0.85rem;color:var(--muted);">防止未成年被性化的文化環境，需要社會整體的意識</span></div>
+      <div class="conflict-vs">VS</div>
+      <div class="conflict-side"><strong>青年主體性</strong><br><span style="font-size:0.85rem;color:var(--muted);">未成年人也有表達和選擇的權利，過度管控是另一種侵害</span></div>
+    </div>
+
+    <div class="conflict-item">
+      <div class="conflict-side left"><strong>個人不是受害者</strong><br><span style="font-size:0.85rem;color:var(--muted);">從業者樂在其中，不應被預設為受害者</span></div>
+      <div class="conflict-vs">VS</div>
+      <div class="conflict-side"><strong>結構傷害仍存在</strong><br><span style="font-size:0.85rem;color:var(--muted);">即使個人不受傷，結構對其他女性造成的影響仍需討論</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HARD QUESTIONS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">目前沒有共識的難題</div>
+    <h2>越想越難的問題</h2>
+    <p style="color:var(--muted);margin-bottom:20px;font-size:0.9rem;">以下問題沒有標準答案。它們的存在不代表討論失敗，而是說明這個議題本來就是複雜的。</p>
+
+    <div class="hard-q">
+      <div class="q-num">難題 01</div>
+      <p>北一女熱舞社的學生（未成年）自己也會改裝制服進行性感表演。如果我們認為把北一女制服用於性感表演是有問題的，是否應該同樣批評熱舞社自己的演出？還是「內部人的自主展現」和「外部人的商業使用」本質上不同？</p>
+    </div>
+
+    <div class="hard-q">
+      <div class="q-num">難題 02</div>
+      <p>衣服有沒有紮進去，是文化尊重的問題嗎？北一女制服的傳統穿法是紮進去的，但現在越來越多北一女學生自己也不紮進去。當一個文化規範在群體內部已經鬆動，這個規範還有多少約束外部人的正當性？</p>
+    </div>
+
+    <div class="hard-q">
+      <div class="q-num">難題 03</div>
+      <p>男性凝視是結構性批評，但如何避免這種批評變成「替女性決定什麼對她們是好的」？指出結構問題和尊重個人選擇，這條線要怎麼守？</p>
+    </div>
+
+    <div class="hard-q">
+      <div class="q-num">難題 04</div>
+      <p>美國有嚴格的未成年性影像法規，也有成熟的啦啦隊文化，兩者如何共存？美國的高中推行競技化（強調運動性而非觀賞性）是否是一個可以參考的方向？台灣職棒的啦啦隊文化和美國高中啦啦隊是否可比較？</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROMPT ══ -->
+<section class="prompt-section">
+  <div class="container">
+    <div class="section-label">帶去你的 AI 討論</div>
+    <h2>一個可以直接用的 Prompt</h2>
+    <p class="desc">把以下內容複製後，貼到 ChatGPT、Gemini、Claude 或任何你慣用的 AI，就可以直接開始深入討論這個議題。AI 會先確認理解，再問你想從哪個方向切入。</p>
+    <div class="prompt-box" id="prompt-content">你是一位擅長社會議題解說的討論夥伴。以下是一個台灣近期引發討論的社會事件，我想請你幫我更深入理解和思考這個議題。請先確認你理解了整體背景，然後主動問我「你最想從哪個面向開始深入討論？」，再依照我的方向帶我探索。
+
+【事件背景】
+2026 年，韓國啦啦隊員李多慧在台灣職棒應援活動中，穿著仿北一女中制服樣式的服裝熱舞，引發部分北一女校友在社群媒體上表達「我的文化不是你的表演」的不滿。媒體以「挨轟」「引發熱議」等標題報導，引爆更廣泛的社會討論。
+
+【三個主要面向】
+
+一、文化挪用（Cultural Appropriation）
+文化挪用通常指強勢文化挪用弱勢文化的符號、剝奪其詮釋權。北一女制服是特定學校群體的認同符號。但：北一女是台灣的菁英名校，並非弱勢群體；且北一女熱舞社學生自己也會改裝制服（如露肚臍）表演——「內部人」與「外部人」的邊界要怎麼定？
+
+二、男性凝視（Male Gaze）
+男性凝視是一種結構性力量，將女性形象框定在「能被男性評價」的標準下——不能以當事人有沒有「被剝削的感覺」來判斷它是否存在，因為它本質上是對整體文化環境的影響。批評的對象應是啦啦隊公司的決策結構，而非執行工作的李多慧個人。
+
+三、未成年性化
+北一女學生是未成年少女。把這所學校的制服用於娛樂表演，是否強化了「把未成年女性性化」的文化脈絡？即使不是直接的性影像，文化符號的使用方式也可能對文化土壤有影響。
+
+【真正困難的地方】
+- 身體自主權 vs 結構性批評：個人的選擇自由，和行業結構對所有女性的影響，如何同時被考量？
+- 文化流動性 vs 文化尊重：文化規範本身在改變（現代北一女學生自己也不一定紮衣服），這個流動性如何影響邊界的設定？
+- 青年主體性 vs 未成年保護：北一女學生（未成年）自己也會改裝制服表演，這是主體性的展現還是同樣需要被檢視的問題？
+
+【國際參照】
+美國有類似的啦啦隊文化，也有嚴格的未成年性影像法規。美國高中啦啦隊被推向競技化（強調運動性），職業啦啦隊（成年女性）則面臨勞權訴訟揭露的剝削問題。這提供了一個可以對照的框架，但台灣的情境不完全相同。
+
+【討論邀請】
+請先用一兩句話確認你理解了這個議題的輪廓，然後問我：你最想從哪個面向開始深入討論，或者你有什麼初步的想法或疑問？</div>
+    <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">📋 複製 Prompt</button>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>本頁以多元觀點並陳為原則，不代表任何立場。</p>
+    <p style="margin-top:4px;">複雜是正確的感受，不是討論失敗的跡象。</p>
+  </div>
+</footer>
+
+<script>
+function copyPrompt() {
+  const text = document.getElementById('prompt-content').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✅ 已複製！';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 複製 Prompt';
+      btn.classList.remove('copied');
+    }, 2500);
+  });
+}
+</script>
+</body>
+</html>
