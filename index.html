@@ -522,8 +522,57 @@
 
   <div class="highlight-box" style="margin-top:0.8em">
     <p style="font-size:0.62em; margin:0">
-      📦 即將開源：<code>brainstorming-template</code> repo，含憲法模板 + 範例議題
+      📦 <a href="https://github.com/ronnywang/brainstorming-template" style="color:var(--accent)">github.com/ronnywang/brainstorming-template</a>
+      &nbsp;—&nbsp; 憲法模板 + 法律 + 兩個範例議題，CC0 公開授權
     </p>
+  </div>
+</section>
+
+<!-- ========== SLIDE 10: HOW TO START ========== -->
+<section data-timing="75">
+  <h2>三步驟開始你的腦力庫</h2>
+
+  <div style="margin-top: 0.8em">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#1565c0; font-size:0.9em">1</div>
+      <div style="flex:1">
+        <p style="margin:0; font-size:0.85em; font-weight:bold">Fork 模板 repo</p>
+        <div class="filetree" style="margin-top:0.4em; font-size:0.6em">
+          <span style="color:#888">→</span> <a href="https://github.com/ronnywang/brainstorming-template" style="color:var(--accent)">github.com/ronnywang/brainstorming-template</a><br>
+          <span style="color:#888">→</span> Fork → 改成你自己的 repo
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" style="margin-top:0.8em">
+      <div class="timeline-dot" style="background:#2e7d32; font-size:0.9em">2</div>
+      <div style="flex:1">
+        <p style="margin:0; font-size:0.85em; font-weight:bold">在 AI agent 裡設定 context</p>
+        <div class="card" style="margin-top:0.4em; padding:0.5em 0.8em">
+          <p style="font-size:0.6em; margin:0; color:#ccc; line-height:1.7">
+            <strong style="color:var(--accent)">Claude Code</strong>：把 <code>憲法.md</code> 放在 repo 根目錄，Claude 會自動讀取<br>
+            <strong style="color:var(--accent)">Cursor / Windsurf</strong>：將 <code>憲法.md</code> 內容加入 system prompt 或 <code>.cursorrules</code><br>
+            <strong style="color:var(--accent)">其他 AI</strong>：每次對話開頭手動貼入 <code>憲法.md</code> 內容
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item" style="margin-top:0.8em">
+      <div class="timeline-dot" style="background:#e65100; font-size:0.9em">3</div>
+      <div style="flex:1">
+        <p style="margin:0; font-size:0.85em; font-weight:bold">建立第一個 topic，開始對話</p>
+        <div class="filetree" style="margin-top:0.4em; font-size:0.6em">
+          <span class="dir">topics/my-first-topic/</span><br>
+          &nbsp;&nbsp;<span class="file">README.md</span> &nbsp;<span class="comment"># 議題概覽</span><br>
+          &nbsp;&nbsp;<span class="file">insights.md</span> &nbsp;<span class="comment"># 從空白開始，對話後更新</span><br>
+          &nbsp;&nbsp;<span class="dir">conversations/</span>
+        </div>
+        <p style="font-size:0.58em; color:var(--muted); margin:0.3em 0 0">
+          跟 AI 說：「請讀取 憲法.md，我要開始討論 [你的議題]」
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -545,7 +594,7 @@
     &nbsp;·&nbsp;
     <a href="https://ronnywang.github.io/policy-animal-medical/" style="color:var(--accent)">動物用藥網站</a>
     &nbsp;·&nbsp;
-    brainstorming-template（即將）
+    <a href="https://github.com/ronnywang/brainstorming-template" style="color:var(--accent)">brainstorming-template</a>
   </div>
 </section>
 

@@ -106,4 +106,8 @@ topics/
 
 ## 授權
 
-MIT License — 歡迎自由使用、修改、分享
+[![CC0](https://licensebuttons.net/p/zero/1.0/88x31.png)](https://creativecommons.org/publicdomain/zero/1.0/)
+
+本作品以 **CC0 1.0 Universal** 公開釋出至公共領域。
+
+你可以自由複製、修改、散布、演出本作品，甚至用於商業目的，無需取得許可。
